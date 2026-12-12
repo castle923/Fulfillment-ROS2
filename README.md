@@ -2,12 +2,51 @@
 
 ROS 2 Jazzy와 Three.js로 만든 대형 물류센터 디지털 트윈입니다. 216 × 172 m 규모의 실내에서 입고 도크, 피킹 구역, 자동창고, 분류기, 포장 라인, 출고 도크를 둘러볼 수 있습니다.
 
+[![물류센터 6개 구역의 전경과 설비 가동률을 보여 주는 관제 대시보드](docs/images/overview.jpg)](docs/images/overview.jpg)
+
+이 문서의 이미지는 모두 앱을 직접 실행해 캡처한 시뮬레이션 화면입니다. 이미지를 클릭하면 원본 크기로 볼 수 있습니다.
+
 | 설비 | 규모 | 화면에서 할 수 있는 일 |
 | --- | --- | --- |
 | 스태커 크레인 | 14대, 총 42축 | 주행·승강·포크 위치 추적, 경보 시연과 리셋 |
 | 이동 로봇 | 24대, 순환로 4개 | 로봇별 이동 경로와 자세 확인, 카메라 추적 |
 | 자동창고 | 9,856칸, 팔레트 7,209개 | 랙 단면 조절, 재고 검색, 점유율 확인 |
 | 입출고 및 분류 | 도크 24개, 분기 컨베이어 44개 | 구역별 확대, 화물 흐름 관찰 |
+
+## 실행 화면
+
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <a href="docs/images/floor.jpg"><img src="docs/images/floor.jpg" alt="자동 분류기와 보관 랙 사이로 이어지는 중앙 보행 통로" width="100%"></a><br>
+      중앙 통로에서 본 물류센터
+    </td>
+    <td width="50%" align="center">
+      <a href="docs/images/amr.jpg"><img src="docs/images/amr.jpg" alt="피킹 선반을 싣고 주행하는 AMR-A04와 ROS 2 위치 토픽" width="100%"></a><br>
+      AMR-A04 주행과 위치 추적
+    </td>
+  </tr>
+  <tr>
+    <td align="center">
+      <a href="docs/images/crane.jpg"><img src="docs/images/crane.jpg" alt="10번 통로 단면에서 보이는 10번 크레인의 주행·승강·포크 3축 적치 동작" width="100%"></a><br>
+      10번 크레인의 팔레트 적치
+    </td>
+    <td align="center">
+      <a href="docs/images/inventory.jpg"><img src="docs/images/inventory.jpg" alt="랙에서 선택한 STK-03393의 보관 위치와 재고 수량·중량 정보" width="100%"></a><br>
+      STK-03393 재고 조회
+    </td>
+  </tr>
+  <tr>
+    <td align="center">
+      <a href="docs/images/sortation.jpg"><img src="docs/images/sortation.jpg" alt="자동 분류기에서 여러 방향으로 갈라지는 분기 컨베이어" width="100%"></a><br>
+      자동 분류와 화물 이송
+    </td>
+    <td align="center">
+      <a href="docs/images/docks.jpg"><img src="docs/images/docks.jpg" alt="출고 도크에 트레일러를 댄 화물 트럭들" width="100%"></a><br>
+      출고 도크와 트럭
+    </td>
+  </tr>
+</table>
 
 ## Windows에서 실행
 

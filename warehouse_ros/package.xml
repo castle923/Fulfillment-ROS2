@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>warehouse_twin</name>
+  <version>0.1.0</version>
+  <description>Local simulation and telemetry for 14 stacker cranes and 24 mobile robots</description>
+  <maintainer email="warehouse@localhost.local">Twin Studio</maintainer>
+  <license>NOASSERTION</license>
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>geometry_msgs</exec_depend>
+  <exec_depend>sensor_msgs</exec_depend>
+  <exec_depend>std_msgs</exec_depend>
+  <exec_depend>tf2_ros_py</exec_depend>
+  <test_depend>tf2_msgs</test_depend>
+  <export>
+    <build_type>ament_python</build_type>
+  </export>
+</package>

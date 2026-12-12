@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Twin Studio · 풀필먼트 센터 관제</title>
+  <link rel="icon" href="/warehouse/mark.svg">
+  <link rel="stylesheet" href="/warehouse/main.css">
+  <link rel="stylesheet" href="/warehouse/dashboard.css">
+  <script type="importmap">{"imports":{"three":"/vendor/three.module.js","three/addons/":"/vendor/addons/"}}</script>
+</head>
+<body>
+<header>
+  <h1><img src="/warehouse/mark.svg" alt="">Twin Studio</h1>
+  <span class="divider"></span>
+  <div class="facility"><i data-icon="warehouse"></i><b>풀필먼트 센터</b><small>FC-01</small></div>
+  <span class="grow"></span>
+  <span id="link" role="status"><i></i><span>ROS 2 연결 중</span></span>
+  <span class="divider"></span>
+  <button id="find" class="line" title="팔레트 검색 (Ctrl+K)" aria-label="팔레트 검색"><i data-icon="search"></i><span>팔레트 검색</span><kbd>Ctrl K</kbd></button>
+  <button class="square" id="bell" title="경보 목록" aria-label="경보 목록"><i data-icon="bell"></i><i hidden></i></button>
+  <button class="square" id="help" title="조작 안내" aria-label="조작 안내"><i data-icon="info"></i></button>
+  <button class="square" id="drawer" title="운영 패널" aria-label="운영 패널"><i data-icon="panel-right"></i></button>
+</header>
+<div class="work">
+ <main>
+  <canvas id="site" aria-label="풀필먼트 센터 3D 전경"></canvas>
+  <div id="load">센터 모델을 불러오는 중입니다</div>
+  <div id="markers"></div><div id="locator"></div>
+  <div class="toolbar">
+    <nav id="zones" class="glass" aria-label="구역별 보기">
+      <button class="on" data-zone="all"><i data-icon="grid-2x2"></i>전체</button>
+      <button data-zone="in">입고</button><button data-zone="store">자동창고</button>
+      <button data-zone="pick">피킹</button><button data-zone="sort">분류</button>
+      <button data-zone="pack">포장</button><button data-zone="out">출고</button>
+    </nav>
+    <button id="walk" class="glass" title="현장 시점 (G)"><i data-icon="footprints"></i><span>현장 시점</span></button>
+  </div>
+  <section id="slice" class="glass" hidden>
+    <h2><i data-icon="layers"></i>Z축 단면</h2>
+    <button id="all">전체</button>
+    <div id="scale">
+      <div class="rail"></div><div class="ticks"></div><div class="band"></div>
+      <div id="hi" class="handle" role="slider" aria-label="Z축 상한" aria-orientation="vertical" tabindex="0"></div>
+      <div id="lo" class="handle" role="slider" aria-label="Z축 하한" aria-orientation="vertical" tabindex="0"></div>
+    </div>
+  </section>
+  <div id="axes" aria-hidden="true"><svg viewBox="-45 -45 90 90"></svg></div>
+  <nav id="views" class="glass" aria-label="화면 조작">
+    <button class="square" id="home" aria-label="전체 보기" title="시점 초기화 (H)"><i data-icon="focus"></i></button>
+    <button class="square" id="top" aria-label="위에서 보기" title="평면 시점 (T)"><i data-icon="panel-top"></i></button>
+    <button class="square" id="labelToggle" aria-pressed="true" aria-label="구역명 표시" title="구역명 표시"><i data-icon="tag"></i></button>
+    <button class="square" id="layers" aria-pressed="false" aria-label="자동창고 단면" title="자동창고 단면"><i data-icon="layers"></i></button>
+    <span></span>
+    <button class="square" id="plus" aria-label="확대" title="확대"><i data-icon="plus"></i></button>
+    <button class="square" id="minus" aria-label="축소" title="축소"><i data-icon="minus"></i></button>
+    <button class="square" id="full" aria-label="전체 화면" title="전체 화면 (F)"><i data-icon="maximize"></i></button>
+  </nav>
+  <nav id="lanes" class="glass" aria-label="통로별 크레인 보기" hidden>
+    <span>통로</span><button class="on">전체</button><div></div>
+  </nav>
+  <div id="walkHelp" hidden>
+    <div id="pad" role="group" aria-label="현장 이동">
+      <button data-key="ArrowUp" aria-label="앞으로 이동"><i data-icon="chevron-right"></i></button>
+      <button data-key="ArrowLeft" aria-label="왼쪽으로 이동"><i data-icon="chevron-right"></i></button>
+      <button data-key="ArrowDown" aria-label="뒤로 이동"><i data-icon="chevron-right"></i></button>
+      <button data-key="ArrowRight" aria-label="오른쪽으로 이동"><i data-icon="chevron-right"></i></button>
+    </div>
+    <span><b>W A S D</b> 이동　 드래그로 시선 변경　 <b>Esc</b> 복귀</span>
+  </div>
+  <div id="tip" role="status" hidden></div>
+  <button id="story" hidden title="시연 중지"><span></span><b></b><i data-icon="x"></i></button>
+ </main>
+ <footer>
+   <button id="pause" title="일시 정지 / 재개 (Space)" aria-label="일시 정지" disabled><i data-icon="pause"></i></button>
+   <span id="clockLabel">시뮬레이션</span><time>00:00:00</time><button id="speed" title="배속 전환" disabled>1×</button>
+   <div class="grow"></div>
+   <button id="tour" class="line" disabled><i data-icon="activity"></i><span>경보 시연</span></button>
+   <button id="fly" class="primary"><i data-icon="play"></i><span>센터 투어</span></button>
+ </footer>
+ <section id="monitor" aria-label="운영 대시보드">
+   <nav id="modes"><button data-mode="summary" class="on"><i data-icon="layout-dashboard"></i>운영 현황</button><button data-mode="fleet"><i data-icon="list"></i>설비 목록</button><button class="square" id="shut" aria-label="운영 패널 닫기"><i data-icon="x"></i></button></nav>
+   <div id="pages">
+     <div id="summary">
+       <article id="utilization">
+         <h2>설비 가동률 <small id="total"></small></h2>
+         <div class="fleetDonut">
+           <div id="ring"><svg viewBox="0 0 110 110" aria-hidden="true"></svg><b>—</b></div>
+           <div id="key"><div><i></i>가동 <b id="running">—</b></div><div><i></i>정지 <b id="idle">—</b></div><div><i></i>고장 <b id="broken">—</b></div></div>
+         </div>
+         <button id="alarm" hidden><i data-icon="warning"></i><strong></strong><span></span><i data-icon="chevron-right"></i></button>
+       </article>
+       <article id="groups">
+         <h2>장비 상태 <button class="bare" id="allUnits">전체 보기<i data-icon="chevron-right"></i></button></h2>
+         <div class="lineName"><i data-icon="crane"></i>스태커 크레인<b id="craneCount">—</b></div>
+         <div class="meters" id="craneMeters"></div>
+         <div class="lineName"><i data-icon="bot"></i>이동 로봇 <small>AMR</small><b id="mobileCount">—</b></div>
+         <div class="meters" id="mobileMeters"></div>
+       </article>
+       <article id="throughput">
+         <h2>누적 하역량 <small>크레인별 · 회</small></h2>
+         <div class="score"><strong>—</strong> 회</div>
+         <div id="chart"></div>
+       </article>
+       <article id="capacity">
+         <h2>랙 점유율 <small id="capacityVal">—</small></h2>
+         <div class="track"><i></i></div>
+         <div id="usage">ROS 2 수신 대기</div>
+       </article>
+     </div>
+     <div id="fleet" hidden>
+       <nav id="filters"><button data-show="cranes" class="on">크레인 14</button><button data-show="amrs">AMR 24</button><button data-show="faults">경보 0</button></nav>
+       <div id="unitList"></div>
+     </div>
+     <aside hidden></aside>
+   </div>
+ </section>
+</div>
+<dialog>
+ <div class="dialogHead"><h2></h2><button class="square" aria-label="닫기"><i data-icon="x"></i></button></div>
+ <div id="content"></div>
+</dialog>
+<script type="module" src="/warehouse/app.js"></script>
+</body>
+</html>
